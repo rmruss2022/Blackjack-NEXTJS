@@ -1,14 +1,16 @@
 import React from 'react'
 import Header from './Header';
 import { DealerHand, PlayerHand } from './Hands';
-import { GameProvider } from './GameContext';
+import { GameProvider, useGame } from './GameContext';
 import GameHistory from './GameHistory';
 import Betting from './Betting';
+import { ThirdWebProvider } from './ThirdWebContext';
 
 
 const Game = () => {
 
     return (
+    <ThirdWebProvider>
         <GameProvider>
             <div className={`flex flex-col items-center justify-center min-h-screen bg-[url('https://static.vecteezy.com/system/resources/previews/002/582/109/original/poker-purple-background-playing-card-symbols-pattern-blackjack-vector.jpg')]`}>
                 <Header />
@@ -25,11 +27,11 @@ const Game = () => {
                         </div>
 
                         <Betting />
-
                     </div>
                 </div>
             </div>
         </GameProvider>
+    </ThirdWebProvider>
     )
 }
 

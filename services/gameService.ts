@@ -75,23 +75,25 @@ class GameService {
     }
 
     // Define a function to map GameOutcome to colors
-    static mapGameOutcomeToColor(outcome: GameOutcome): string {
-        switch (outcome) {
-            case GameOutcome.PlayerWin:
-                return '#05783e';
-            case GameOutcome.DealerWin:
-                return '#a11a10';
-            case GameOutcome.PlayerBust:
-                return '#a11a10';
-            case GameOutcome.DealerBust:
-                return '#05783e';
-            case GameOutcome.PlayerAndDealerBust:
-                return '#474747';
-            case GameOutcome.Tie:
-                return '#474747';
-            default:
-                return '#474747'; // Default color
+    static mapGameOutcomeToColor(outcome: string): string {
+        if (outcome == undefined || outcome == '') {
+            return '#4d4d4d'
         }
+        const out = outcome.toLowerCase()
+        if (out.includes('dealer')) {
+            if (out.includes('bust')) {
+                return '#05783e';
+            } else if (out.includes('win')) {
+                return '#a11a10'
+            }
+        } else if (out.includes('player')) {
+            if (out.includes('bust')) {
+                return '#a11a10'
+            } else if (out.includes('win')) {
+                return '#05783e'
+            }
+        }
+        return '#4d4d4d'
     }
 
     static async shuffleDeck(deckId: string): Promise<DeckAPIResponse | null> {

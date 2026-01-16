@@ -13,7 +13,7 @@ export default function Home() {
   
   return (
     <ThirdwebProvider
-      activeChain="ethereum"
+      activeChain="sepolia"
       clientId="9c412cc2218b8c9a321a733d7709ae5f"
       supportedWallets={[
         metamaskWallet({
